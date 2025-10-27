@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assistente Virtual</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        background-color: #ffffff;
+      }
+
+      /* Força o Watson Assistant ocupar toda a tela */
+      .WACContainer, .WACWidget {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+        max-height: 100% !important;
+        z-index: 9999 !important;
+      }
+
+      /* Oculta o botão e abre direto */
+      .WACLauncher__Button {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      window.watsonAssistantChatOptions = {
+        integrationID: "6f4c306d-a746-496f-b2c1-0ecf69b69af3", // seu integrationID
+        region: "us-south", // sua região
+        serviceInstanceID: "99b8a9c7-7e40-4178-965d-4b0ded28035a", // seu serviceInstanceID
+        onLoad: async (instance) => {
+          await instance.render();
+          // Força o chat a abrir automaticamente
+          const button = document.querySelector("div.WACLauncher__Button");
+          if (button) button.click();
+        }
+      };
+
+      setTimeout(function() {
+        const t = document.createElement("script");
+        t.src =
+          "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+          (window.watsonAssistantChatOptions.clientVersion || "latest") +
+          "/WatsonAssistantChatEntry.js";
+        document.head.appendChild(t);
+      });
+    </script>
+  </body>
+</html>
